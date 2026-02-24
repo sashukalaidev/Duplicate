@@ -1,0 +1,58 @@
+/* NAV RIGHT SIDE */
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:25px;
+  position:relative;
+}
+
+/* HAMBURGER ICON */
+.menu-icon{
+  font-size:26px;
+  color:white;
+  cursor:pointer;
+  user-select:none;
+  transition:0.3s;
+}
+
+.menu-icon:hover{
+  transform:scale(1.1);
+}
+
+/* DROPDOWN MENU */
+.dropdown{
+  position:absolute;
+  top:60px;
+  right:0;
+  background:white;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,0.2);
+  display:none;
+  flex-direction:column;
+  min-width:160px;
+  overflow:hidden;
+  animation:fadeIn 0.3s ease;
+}
+
+.dropdown a{
+  padding:12px 18px;
+  text-decoration:none;
+  color:#333;
+  font-weight:500;
+  transition:0.3s;
+}
+
+.dropdown a:hover{
+  background:#f3f0ff;
+  color:#5f2eea;
+}
+
+/* Show menu */
+.dropdown.show{
+  display:flex;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(-10px);}
+  to{opacity:1; transform:translateY(0);}
+}

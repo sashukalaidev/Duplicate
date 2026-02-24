@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduFemi | AI Chatbots in e-Learning</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+/* ================= NAVBAR (YOUR CODE) ================= */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 70px;
+  background: linear-gradient(90deg, #5f2eea, #7b61ff);
+  box-shadow:0 5px 20px rgba(0,0,0,0.15);
+}
+
+.logo-area{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo-area img{width:45px;}
+.logo-name{font-size:22px;font-weight:700;color:#fff;}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:35px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#fff;
+  font-weight:500;
+  position:relative;
+}
+
+.nav-links a::after{
+  content:'';
+  position:absolute;
+  width:0;
+  height:2px;
+  background:#ffd166;
+  left:0;
+  bottom:-5px;
+  transition:0.3s;
+}
+
+.nav-links a:hover::after{width:100%;}
+
+.menu-container{position:relative;}
+.menu-icon{
+  width:28px;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.menu-icon div{
+  height:3px;
+  background:white;
+  border-radius:2px;
+}
+
+.dropdown-menu{
+  display:none;
+  position:absolute;
+  top:40px;
+  right:0;
+  background:white;
+  border-radius:10px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  overflow:hidden;
+  min-width:160px;
+  z-index:1000;
+}
+.dropdown-menu a{
+  display:block;
+  padding:12px 18px;
+  color:#5f2eea;
+  text-decoration:none;
+  font-weight:500;
+}
+.dropdown-menu a:hover{background:#f3f0ff;}
+
+@media(max-width:900px){
+  nav{padding:20px 30px;}
+  .nav-links{gap:20px;}
+}
+
+/* ================= AI BENEFITS SECTION ================= */
+.ai-section{
+  padding:80px 8%;
+  background: linear-gradient(135deg,#f4f7ff,#ffffff);
+}
+
+.ai-title{
+  text-align:center;
+  font-size:36px;
+  font-weight:700;
+  color:#3a2dbf;
+  margin-bottom:15px;
+}
+
+.ai-subtitle{
+  text-align:center;
+  color:#555;
+  max-width:700px;
+  margin:0 auto 60px;
+  font-size:16px;
+}
+
+.ai-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+
+.ai-card{
+  background:#fff;
+  border-radius:20px;
+  padding:35px 25px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,0.08);
+  transition:0.4s;
+  animation:fadeUp 1s ease forwards;
+}
+
+.ai-card:hover{
+  transform:translateY(-15px) scale(1.03);
+}
+
+.ai-icon{
+  width:70px;
+  height:70px;
+  margin:0 auto 20px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:30px;
+  color:#fff;
+  animation:float 3s ease-in-out infinite;
+}
+
+.c1{background:linear-gradient(135deg,#ff6b6b,#ff8787);}
+.c2{background:linear-gradient(135deg,#4dabf7,#74c0fc);}
+.c3{background:linear-gradient(135deg,#51cf66,#8ce99a);}
+.c4{background:linear-gradient(135deg,#f59f00,#ffd43b);}
+.c5{background:linear-gradient(135deg,#845ef7,#b197fc);}
+.c6{background:linear-gradient(135deg,#20c997,#63e6be);}
+
+.ai-card h3{
+  font-size:18px;
+  font-weight:600;
+  margin-bottom:12px;
+  color:#222;
+}
+
+.ai-card p{
+  font-size:14px;
+  color:#666;
+  line-height:1.6;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(40px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo-area">
+    <img src="login img/logo.png" alt="EduFemi Logo">
+    <div class="logo-name">EduFemi</div>
+  </div>
+
+  <div class="nav-links">
+    <a href="Home.html">Home</a>
+    <a href="courses.html">Courses</a>
+    <a href="AI chatbot.html">AI chatbot</a>
+    <a href="About.html">About</a>
+    <a href="Contact.html">Contact</a>
+
+    <div class="menu-container">
+      <div class="menu-icon" onclick="toggleMenu()">
+        <div></div><div></div><div></div>
+      </div>
+      <div class="dropdown-menu" id="dropdownMenu">
+        <a href="Quizzes.html">Quizzes</a>
+        <a href="features.html">Features</a>
+        <a href="edumotiv.html">EduMotiv</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- AI BENEFITS -->
+<section class="ai-section">
+  <h2 class="ai-title">Benefits of AI Chatbots in e-Learning</h2>
+  <p class="ai-subtitle">
+    AI chatbots make online learning smarter, faster, and more personalized for every learner.
+  </p>
+
+  <div class="ai-grid">
+
+    <div class="ai-card">
+      <div class="ai-icon c1"><i class="fas fa-clock"></i></div>
+      <h3>24/7 Learning Support</h3>
+      <p>Students can get instant answers anytime without waiting for instructors.</p>
+    </div>
+
+    <div class="ai-card">
+      <div class="ai-icon c2"><i class="fas fa-user-graduate"></i></div>
+      <h3>Personalized Learning</h3>
+      <p>Chatbots adapt lessons based on student performance and learning style.</p>
+    </div>
+
+    <div class="ai-card">
+      <div class="ai-icon c3"><i class="fas fa-comments"></i></div>
+      <h3>Instant Feedback</h3>
+      <p>Provides real-time feedback on quizzes, assignments, and doubts.</p>
+    </div>
+
+    <div class="ai-card">
+      <div class="ai-icon c4"><i class="fas fa-book-open"></i></div>
+      <h3>Better Engagement</h3>
+      <p>Interactive conversations improve focus and student participation.</p>
+    </div>
+
+    <div class="ai-card">
+      <div class="ai-icon c5"><i class="fas fa-chart-line"></i></div>
+      <h3>Progress Tracking</h3>
+      <p>Tracks learner progress and suggests improvements automatically.</p>
+    </div>
+
+    <div class="ai-card">
+      <div class="ai-icon c6"><i class="fas fa-robot"></i></div>
+      <h3>Automated Assistance</h3>
+      <p>Handles FAQs, course guidance, and administrative queries efficiently.</p>
+    </div>
+
+  </div>
+</section>
+
+<script>
+function toggleMenu(){
+  const menu = document.getElementById("dropdownMenu");
+  menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+window.onclick = function(e){
+  if(!e.target.closest('.menu-container')){
+    document.getElementById("dropdownMenu").style.display = "none";
+  }
+}
+</script>
+
+</body>
+</html>

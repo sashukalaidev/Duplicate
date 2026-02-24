@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduFemi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  background: linear-gradient(90deg,#5f2eea,#7b61ff);
+  overflow-x:hidden;
+}
+
+/* ================= NAVBAR ================= */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 70px;
+  background: linear-gradient(90deg,#5f2eea,#7b61ff);
+  box-shadow:0 5px 20px rgba(0,0,0,0.15);
+}
+
+.logo-area{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo-area img{ width:45px; }
+
+.logo-name{
+  font-size:22px;
+  font-weight:700;
+  color:#fff;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:35px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#fff;
+  font-weight:500;
+  position:relative;
+}
+
+.nav-links a::after{
+  content:'';
+  position:absolute;
+  width:0;
+  height:2px;
+  background:#ffd166;
+  left:0;
+  bottom:-5px;
+  transition:.3s;
+}
+
+.nav-links a:hover::after{ width:100%; }
+
+.menu-container{ position:relative; }
+
+.menu-icon{
+  width:28px;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.menu-icon div{
+  height:3px;
+  background:white;
+  border-radius:2px;
+}
+
+.dropdown-menu{
+  display:none;
+  position:absolute;
+  top:40px;
+  right:0;
+  background:#fff;
+  border-radius:10px;
+  min-width:160px;
+  box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+.dropdown-menu a{
+  display:block;
+  padding:12px 18px;
+  color:#5f2eea;
+  text-decoration:none;
+}
+
+.dropdown-menu a:hover{ background:#f3f0ff; }
+
+/* ================= HERO ================= */
+.hero{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:80px 70px;
+  color:white;
+}
+
+.hero h1{
+  font-size:48px;
+  margin-bottom:15px;
+}
+
+.hero p{
+  max-width:450px;
+  line-height:1.6;
+}
+
+.hero-img img{
+  width:420px;
+  border-radius:25px;
+  box-shadow:0 20px 40px rgba(0,0,0,.4);
+}
+
+/* ================= DEVELOPERS ================= */
+.section{
+  padding:100px 70px;
+  background:#f5f5ff;
+  text-align:center;
+}
+
+.dev-cards{
+  display:flex;
+  justify-content:center;
+  gap:50px;
+  margin-top:50px;
+  flex-wrap:wrap;
+}
+
+.dev-card{
+  width:260px;
+  height:320px;
+  perspective:1000px;
+}
+
+.dev-inner{
+  width:100%;
+  height:100%;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform .8s;
+}
+
+.dev-card:hover .dev-inner{
+  transform:rotateY(180deg);
+}
+
+.dev-front, .dev-back{
+  position:absolute;
+  width:100%;
+  height:100%;
+  border-radius:20px;
+  backface-visibility:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  box-shadow:0 20px 40px rgba(0,0,0,.15);
+  padding:25px;
+}
+
+.dev-front{
+  background:white;
+}
+
+.dev-back{
+  background:#1f1f1f;
+  color:white;
+  transform:rotateY(180deg);
+}
+
+/* ================= TRUST SECTION ================= */
+.trust{
+  padding:120px 70px;
+  background:linear-gradient(135deg,#16222A,#3A6073);
+  color:white;
+  text-align:center;
+}
+
+.trust h2{
+  font-size:36px;
+  margin-bottom:25px;
+}
+
+.trust p{
+  max-width:750px;
+  margin:0 auto 70px;
+  line-height:1.8;
+  color:#d6e4f0;
+}
+
+.service-container{
+  display:flex;
+  justify-content:center;
+  gap:60px;
+  flex-wrap:wrap;
+}
+
+.service-card{
+  width:320px;
+  height:400px;
+  perspective:1500px;
+}
+
+.service-inner{
+  width:100%;
+  height:100%;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform .8s;
+}
+
+.service-card:hover .service-inner{
+  transform:rotateY(180deg);
+}
+
+.service-front,
+.service-back{
+  position:absolute;
+  width:100%;
+  height:100%;
+  border-radius:25px;
+  backface-visibility:hidden;
+  padding:35px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.service-front{
+  background:linear-gradient(135deg,#00F5A0,#00D9F5);
+  color:#0f2027;
+  font-size:22px;
+  font-weight:600;
+  box-shadow:0 0 25px rgba(0,255,200,0.7);
+}
+
+.service-back{
+  background:white;
+  color:#333;
+  transform:rotateY(180deg);
+}
+
+.service-back h3{
+  color:#1e3c72;
+  margin-bottom:15px;
+}
+
+.service-back ul{
+  list-style:none;
+  font-size:13px;
+  text-align:left;
+}
+
+.service-back ul li{
+  margin-bottom:6px;
+}
+
+.trust-contact{
+  margin-top:80px;
+  font-size:16px;
+  line-height:1.8;
+  color:#cce6ff;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{
+    flex-direction:column;
+    text-align:center;
+  }
+  .hero-img img{
+    width:90%;
+    margin-top:40px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo-area">
+    <img src="login img/logo.png">
+    <div class="logo-name">EduFemi</div>
+  </div>
+
+  <div class="nav-links">
+    <a href="Home.html">Home</a>
+    <a href="courses.html">Courses</a>
+    <a href="AI chatbot.html">AI ChatBot</a>
+    <a href="About.html">About</a>
+    <a href="Contact.html">Contact</a>
+
+    <div class="menu-container">
+      <div class="menu-icon" onclick="toggleMenu()">
+        <div></div><div></div><div></div>
+      </div>
+      <div class="dropdown-menu" id="dropdownMenu">
+        <a href="Quizzes.html">Quizzes</a>
+        <a href="features.html">Features</a>
+        <a href="edumotiv.html">EduMotiv</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <h1>Get in Touch</h1>
+    <p>We are here to help you with certifications and course queries.</p>
+  </div>
+  <div class="hero-img">
+    <img src="team/communications.png">
+  </div>
+</section>
+
+<!-- DEVELOPERS -->
+<section class="section">
+  <h2>Our Developers</h2>
+  <div class="dev-cards">
+
+    <div class="dev-card">
+      <div class="dev-inner">
+        <div class="dev-front">
+          <h3>Kaleeswari V</h3>
+          <p></p>
+        </div>
+        <div class="dev-back">
+          <p>23ugbca17.dkgac@gmail.com</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dev-card">
+      <div class="dev-inner">
+        <div class="dev-front">
+          <h3>Gowri S</h3>
+          <p></p>
+        </div>
+        <div class="dev-back">
+          <p>23ugbca10.dkgac@gmail.com</p>
+        </div>
+      </div>
+    </div>
+
+     <div class="dev-card">
+      <div class="dev-inner">
+        <div class="dev-front">
+          <h3>Kalaiselvi R</h3>
+          <p>Backend Engineer</p>
+        </div>
+        <div class="dev-back">
+          <p>23ugbca15.dkgac@gmail.com</p>
+        </div>
+      </div>
+    </div>
+
+     <div class="dev-card">
+      <div class="dev-inner">
+        <div class="dev-front">
+          <h3>Kaleeshwari V</h3>
+          <p>Backend Engineer</p>
+        </div>
+        <div class="dev-back">
+          <p>dev2@edufemi.com</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust">
+  <h2>KN RJM Memorial Charitable Trust</h2>
+
+  <p>
+    KNRJM Trust Provided Certificates for learners.Dedicated to social upliftment, education empowerment,
+    and community welfare initiatives across Tamil Nadu.
+  </p>
+
+  <div class="service-container">
+
+    <div class="service-card">
+      <div class="service-inner">
+        <div class="service-front">🎓 Education Support</div>
+        <div class="service-back">
+          <h3>Education Support</h3>
+          <ul>
+            <li>✔ Scholarships</li>
+            <li>✔ Study Materials</li>
+            <li>✔ Career Guidance</li>
+            <li>✔ Certification Help</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-inner">
+        <div class="service-front">👴 Old Age Care</div>
+        <div class="service-back">
+          <h3>Old Age Care</h3>
+          <ul>
+            <li>✔ Medical Camps</li>
+            <li>✔ Nutrition Support</li>
+            <li>✔ Health Checkups</li>
+            <li>✔ Emotional Care</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-inner">
+        <div class="service-front">🏢 E-Sevai Services</div>
+        <div class="service-back">
+          <h3>E-Sevai Services</h3>
+          <ul>
+            <li>✔ Aadhar Services</li>
+            <li>✔ Online Forms</li>
+            <li>✔ Welfare Schemes</li>
+            <li>✔ Govt Assistance</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="trust-contact">
+    📧 knrjmtrust@gmail.com <br>
+    📞 +91 91234 56789 <br>
+    📍 Tamil Nadu, India
+  </div>
+</section>
+
+<script>
+function toggleMenu(){
+  const menu=document.getElementById("dropdownMenu");
+  menu.style.display = menu.style.display==="block" ? "none" : "block";
+}
+</script>
+
+</body>
+</html>

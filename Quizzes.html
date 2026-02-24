@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>UpskillsX Quiz Platform</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:linear-gradient(135deg,#14001f,#2a003f,#3d0066);
+  color:white;
+}
+
+/* COMMON BOX */
+.box{
+  max-width:900px;
+  margin:60px auto;
+  background:#1a002b;
+  padding:35px;
+  border-radius:25px;
+  display:none;
+  box-shadow:0 0 25px #ff4dff55;
+}
+.active{display:block;text-align:center}
+
+/* BUTTONS */
+button{
+  padding:12px 26px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  color:white;
+  margin:8px;
+  font-size:15px;
+  background:#ff2fd1;
+  box-shadow:0 0 10px #ff2fd1,0 0 20px #ff2fd1;
+  transition:.3s;
+}
+button:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 20px #ff2fd1,0 0 40px #ff2fd1;
+}
+.red{background:#ff1744;box-shadow:0 0 10px #ff1744,0 0 25px #ff1744}
+button:disabled{background:#555;box-shadow:none}
+
+/* WELCOME */
+.welcome{
+  background:linear-gradient(135deg,#2a003f,#4a0072);
+}
+.welcome img{width:220px;margin:20px 0}
+
+/* COURSE */
+#course{
+  background:#14001f;
+}
+.course-container{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  align-items:center;
+  margin-top:25px;
+}
+.card{
+  width:320px;
+  padding:18px;
+  border-radius:12px;
+  background:#1f0030;
+  border:1px solid #ff2fd155;
+  color:#fff;
+  cursor:pointer;
+  transition:.2s;
+}
+.card:hover{
+  background:#2a0040;
+  transform:scale(1.03);
+  box-shadow:0 0 8px #ff2fd155;
+}
+
+/* TIMER */
+.timer-box{display:flex;justify-content:center;margin-bottom:20px}
+.timer-circle{position:relative;width:90px;height:90px}
+.timer-circle svg{transform:rotate(-90deg)}
+.timer-circle circle{
+  fill:none;
+  stroke-width:8;
+  stroke:#444;
+}
+.timer-circle circle:nth-child(2){
+  stroke:#ff2fd1;
+  stroke-dasharray:251;
+  stroke-dashoffset:0;
+  transition:stroke-dashoffset 1s linear;
+}
+.time-text{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  font-weight:bold;
+  color:#ff2fd1;
+}
+
+/* QUESTION */
+#question{text-align:left;margin-bottom:30px}
+
+/* OPTIONS */
+.option-grid{display:grid;grid-template-columns:1fr;gap:15px}
+.option{
+  border:2px solid #ff2fd155;
+  border-radius:12px;
+  padding:14px;
+  background:#220033;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+}
+.option input{margin-right:10px}
+
+/* RESULT COLORS */
+.right{color:#00e676}
+.wrong{color:#ff5252}
+
+/* LOADER */
+.loader{
+  width:90px;height:90px;border-radius:50%;
+  border:10px solid #333;border-top:10px solid #ff2fd1;
+  animation:spin 1s linear infinite;margin:30px auto;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+
+
+
+<!-- ================= NAVBAR ONLY ================= -->
+
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  background: linear-gradient(90deg,#5f2eea,#7b61ff);
+}
+
+/* ================= NAVBAR ================= */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 70px;
+  background: linear-gradient(90deg,#5f2eea,#7b61ff);
+  box-shadow:0 5px 20px rgba(0,0,0,0.15);
+}
+
+.logo-area{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo-area img{
+  width:45px;
+}
+
+.logo-name{
+  font-size:22px;
+  font-weight:700;
+  color:#fff;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:35px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#fff;
+  font-weight:500;
+  position:relative;
+}
+
+.nav-links a::after{
+  content:'';
+  position:absolute;
+  width:0;
+  height:2px;
+  background:#ffd166;
+  left:0;
+  bottom:-5px;
+  transition:.3s;
+}
+
+.nav-links a:hover::after{
+  width:100%;
+}
+
+/* ===== HAMBURGER ===== */
+.menu-container{
+  position:relative;
+}
+
+.menu-icon{
+  width:28px;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.menu-icon div{
+  height:3px;
+  background:white;
+  border-radius:2px;
+}
+
+.dropdown-menu{
+  display:none;
+  position:absolute;
+  top:40px;
+  right:0;
+  background:#fff;
+  border-radius:10px;
+  min-width:160px;
+  box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+.dropdown-menu a{
+  display:block;
+  padding:12px 18px;
+  color:#5f2eea;
+  text-decoration:none;
+}
+
+.dropdown-menu a:hover{
+  background:#f3f0ff;
+}
+
+/* Responsive */
+@media(max-width:900px){
+  nav{
+    padding:20px 30px;
+  }
+  .nav-links{
+    gap:20px;
+  }
+}
+</style>
+
+
+
+<nav>
+  <div class="logo-area">
+    <img src="login img/logo.png" alt="Logo">
+    <div class="logo-name">EduFemi</div>
+  </div>
+
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">Courses</a>
+    <a href="#">AI ChatBot</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+
+    <div class="menu-container">
+      <div class="menu-icon" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+
+      <div class="dropdown-menu" id="dropdownMenu">
+        <a href="#">Quizzes</a>
+        <a href="#">Features</a>
+        <a href="#">EduMotiv</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+
+
+<script>
+function toggleMenu(){
+  const menu=document.getElementById("dropdownMenu");
+  menu.style.display = menu.style.display==="block" ? "none" : "block";
+}
+
+window.onclick = function(e){
+  if(!e.target.closest('.menu-container')){
+    document.getElementById("dropdownMenu").style.display="none";
+  }
+}
+</script>
+</head>
+
+<body>
+
+<div class="box active welcome" id="welcome">
+<h1>WELCOME TO</h1>
+<h2><b>UPSKILLSX QUIZ PLATFORM</b></h2>
+<h6>Test your skills & grow 🚀</h6>
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"><br>
+<button onclick="show('course')">Start Quiz</button>
+</div>
+
+<div class="box" id="course">
+<h2>Select Course</h2>
+<div class="course-container">
+  <div class="card" onclick="startQuiz('web')">Web Development</div>
+  <div class="card" onclick="startQuiz('python')">Python</div>
+  <div class="card" onclick="startQuiz('uiux')">UI / UX</div>
+  <div class="card" onclick="startQuiz('ml')">Machine Learning</div>
+  <div class="card" onclick="startQuiz('cyber')">Cyber Security</div>
+</div>
+</div>
+
+<div class="box" id="quiz">
+<h3 id="courseName"></h3>
+
+<div class="timer-box">
+  <div class="timer-circle">
+    <svg width="90" height="90">
+      <circle cx="45" cy="45" r="40"></circle>
+      <circle cx="45" cy="45" r="40" id="progress"></circle>
+    </svg>
+    <div class="time-text" id="time">60</div>
+  </div>
+</div>
+
+<h3 id="question"></h3>
+<div id="options"></div><br>
+
+<button class="red" onclick="prevQ()">Previous</button>
+<button id="nextBtn" onclick="nextQ()" disabled>Next</button>
+</div>
+
+<div class="box" id="process" style="background:#2a003f">
+<h2>Submitting...</h2>
+<div class="loader"></div>
+</div>
+
+<div class="box" id="result">
+<h2>Result</h2>
+<p id="score"></p>
+<button onclick="retry()">Retry</button>
+<button onclick="showReview()">Review</button><br><br>
+<button class="red" onclick="show('course')">Back to Course</button>
+</div>
+
+<div class="box" id="review">
+<h2>Answer Review</h2>
+<div id="reviewData"></div><br>
+<button class="red" onclick="show('course')">Back to Course</button>
+</div>
+
+<script>
+let course="",qIndex=0,time=60,timer;
+let userAns=[],questions=[];
+
+const BANK={};
+
+/* WEB */
+BANK.web=[
+{q:"HTML stands for?",o:["Hyper Text Markup Language","High Text","Tool","None"],c:0},
+{q:"CSS used for?",o:["Styling","Logic","DB","Server"],c:0},
+{q:"JS purpose?",o:["Interactivity","Design","DB","OS"],c:0},
+{q:"<a> tag is used for?",o:["Link","Image","List","Table"],c:0},
+{q:"Responsive design uses?",o:["Media query","Array","Loop","API"],c:0},
+{q:"Bootstrap is?",o:["CSS framework","OS","DB","Language"],c:0},
+{q:"DOM stands for?",o:["Document Object Model","Data Model","Design Object","None"],c:0},
+{q:"CSS box model includes?",o:["Margin","Loop","Variable","Function"],c:0},
+{q:"JS keyword to declare variable?",o:["let","make","put","add"],c:0},
+{q:"HTML5 feature?",o:["Semantic tags","Frames","Fonts","None"],c:0}
+];
+
+/* PYTHON */
+BANK.python=[
+{q:"Python is a?",o:["Programming Language","Database","Browser","OS"],c:0},
+{q:"Python file extension?",o:[".py",".html",".java",".css"],c:0},
+{q:"Print statement?",o:["print()","echo()","printf()","show()"],c:0},
+{q:"Function keyword?",o:["def","fun","function","define"],c:0},
+{q:"List uses?",o:["[]","{}","()","<>"],c:0},
+{q:"Comment symbol?",o:["#","//","<!-- -->","**"],c:0},
+{q:"User input function?",o:["input()","get()","scan()","read()"],c:0},
+{q:"Loop keyword?",o:["for","repeat","iterate","loop"],c:0},
+{q:"Dictionary uses?",o:["{}","[]","()","//"],c:0},
+{q:"Python supports OOP?",o:["Yes","No","Only C","Only HTML"],c:0}
+];
+
+/* UIUX */
+BANK.uiux=[
+{q:"UI stands for?",o:["User Interface","User Internet","Universal Interface","None"],c:0},
+{q:"UX stands for?",o:["User Experience","User Example","User Extra","None"],c:0},
+{q:"Wireframe is?",o:["Layout Sketch","Final Code","Database","Server"],c:0},
+{q:"Prototype is?",o:["Sample Model","Final Product","API","Server"],c:0},
+{q:"Figma used for?",o:["UI Design","Coding","Database","Testing"],c:0},
+{q:"Good UX means?",o:["Easy to use","Hard","Slow","Complex"],c:0},
+{q:"Typography means?",o:["Font style","Server","Loop","Tag"],c:0},
+{q:"Color theory relates to?",o:["Design","Coding","Database","Security"],c:0},
+{q:"Responsive design improves?",o:["User Experience","Bug","Error","Crash"],c:0},
+{q:"User research helps?",o:["Understanding users","Coding","Hacking","Testing"],c:0}
+];
+
+/* ML */
+BANK.ml=[
+{q:"ML stands for?",o:["Machine Learning","Mega Logic","Main Loop","None"],c:0},
+{q:"ML subset of?",o:["Artificial Intelligence","CSS","HTML","DB"],c:0},
+{q:"Supervised learning uses?",o:["Labeled data","No data","Random","None"],c:0},
+{q:"Unsupervised learning uses?",o:["Unlabeled data","Labeled data","HTML","CSS"],c:0},
+{q:"Algorithm example?",o:["Decision Tree","Button","Tag","Color"],c:0},
+{q:"Regression predicts?",o:["Continuous values","Colors","Tags","Images"],c:0},
+{q:"Classification predicts?",o:["Categories","Numbers only","Tags","Fonts"],c:0},
+{q:"Overfitting means?",o:["Too much learning","No learning","Slow","Crash"],c:0},
+{q:"Training data used for?",o:["Model learning","Design","Storage","Security"],c:0},
+{q:"Python ML library?",o:["Scikit-learn","Bootstrap","React","Laravel"],c:0}
+];
+
+/* CYBER */
+BANK.cyber=[
+{q:"Cyber Security protects?",o:["Systems & Data","Color","Font","Tag"],c:0},
+{q:"Virus is?",o:["Malware","Browser","Loop","API"],c:0},
+{q:"Phishing attack?",o:["Fake email scam","Design","Coding","Testing"],c:0},
+{q:"Strong password contains?",o:["Letters, numbers, symbols","Only name","12345","abc"],c:0},
+{q:"Firewall is?",o:["Security system","Game","Language","Server"],c:0},
+{q:"HTTPS secure?",o:["Yes","No","Only CSS","Only HTML"],c:0},
+{q:"Two factor authentication?",o:["Extra security step","Color","Loop","Tag"],c:0},
+{q:"Hacker tries to?",o:["Access system","Design UI","Write HTML","Test CSS"],c:0},
+{q:"Antivirus software?",o:["Protects from malware","Creates virus","Design tool","Game"],c:0},
+{q:"Data encryption means?",o:["Converting to secret code","Deleting","Formatting","Printing"],c:0}
+];
+
+function show(id){
+ document.querySelectorAll(".box").forEach(b=>b.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
+
+function startQuiz(c){
+ course=c;
+ questions=BANK[c];
+ userAns=new Array(questions.length).fill(null);
+ qIndex=0; time=60;
+ show("quiz");
+ courseName.innerText=c.toUpperCase()+" QUIZ";
+ loadQ(); startTimer();
+}
+
+function startTimer(){
+ clearInterval(timer);
+ const circle=document.getElementById("progress");
+ const total=251;
+ timer=setInterval(()=>{
+  time--;
+  if(time<=0){ finish(); return; }
+  document.getElementById("time").innerText=time;
+  circle.style.strokeDashoffset = total - (time/60)*total;
+ },1000);
+}
+
+function loadQ(){
+ let q=questions[qIndex];
+ question.innerText=(qIndex+1)+". "+q.q;
+ options.innerHTML=`<div class="option-grid"></div>`;
+ let grid=options.firstElementChild;
+ q.o.forEach((op,i)=>{
+  let d=document.createElement("label");
+  d.className="option";
+  d.innerHTML=`<input type="radio" name="o"
+   ${userAns[qIndex]==i?"checked":""}
+   onclick="selectAns(${i})"> ${op}`;
+  grid.appendChild(d);
+ });
+ nextBtn.disabled=userAns[qIndex]==null;
+}
+
+function selectAns(i){
+ userAns[qIndex]=i;
+ nextBtn.disabled=false;
+}
+
+function nextQ(){ qIndex<questions.length-1 ? (qIndex++,loadQ()) : finish(); }
+function prevQ(){ qIndex>0 && (qIndex--,loadQ()); }
+
+function finish(){
+ clearInterval(timer);
+ show("process");
+ setTimeout(()=>{
+  let s=0;
+  userAns.forEach((a,i)=>a===questions[i].c && s++);
+  score.innerText="Score: "+s+" / "+questions.length;
+  show("result");
+ },1500);
+}
+
+function retry(){ startQuiz(course); }
+
+function showReview(){
+ let h="";
+ questions.forEach((q,i)=>{
+  h+=`<div style="background:#220033;padding:15px;margin-bottom:15px;border-radius:12px;text-align:left">
+        <b>Q${i+1}: ${q.q}</b><br><br>`;
+  q.o.forEach((op,index)=>{
+    if(index===q.c){
+      h+=`<div style="color:#00e676;font-weight:bold">✔ ${op} (Correct Answer)</div>`;
+    }else if(index===userAns[i]){
+      h+=`<div style="color:#ff5252">✖ ${op} (Your Answer)</div>`;
+    }else{
+      h+=`<div>${op}</div>`;
+    }
+  });
+  h+=`</div>`;
+ });
+ reviewData.innerHTML=h;
+ show("review");
+}
+</script>
+
+</body>
+</html>

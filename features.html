@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduFemi | Features</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+/* ================= NAVBAR ================= */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 70px;
+  background:linear-gradient(90deg,#5f2eea,#7b61ff);
+  box-shadow:0 5px 20px rgba(0,0,0,0.15);
+  position:relative;
+  z-index:999;
+}
+.logo-area{display:flex;align-items:center;gap:10px;}
+.logo-area img{width:45px;}
+.logo-name{font-size:22px;font-weight:700;color:#fff;}
+
+.nav-links{display:flex;align-items:center;gap:35px;}
+.nav-links a{
+  color:#fff;text-decoration:none;font-weight:500;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;width:0;height:2px;
+  background:#ffd166;left:0;bottom:-5px;transition:.3s;
+}
+.nav-links a:hover::after{width:100%;}
+
+.menu-container{position:relative;}
+.menu-icon{width:28px;cursor:pointer;display:flex;flex-direction:column;gap:5px;}
+.menu-icon div{height:3px;background:#fff;border-radius:2px;}
+
+.dropdown-menu{
+  display:none;position:absolute;top:40px;right:0;
+  background:#fff;border-radius:10px;
+  box-shadow:0 10px 30px rgba(0,0,0,.2);
+  min-width:160px;z-index:2000;
+}
+.dropdown-menu a{
+  display:block;padding:12px 18px;
+  color:#5f2eea;text-decoration:none;font-weight:500;
+}
+.dropdown-menu a:hover{background:#f3f0ff;}
+
+/* ================= FEATURES SECTION ================= */
+.features-section{
+  padding:140px 5% 80px 5%;
+  background: linear-gradient(135deg,#f3f0ff,#ffffff);
+  position:relative;
+  overflow:hidden;
+}
+.features-section::before,
+.features-section::after{
+  content:'';
+  position:absolute;
+  width:300px; height:300px;
+  border-radius:50%;
+  opacity:0.1;
+  z-index:0;
+}
+.features-section::before{
+  background:linear-gradient(135deg,#5f2eea,#b197fc);
+  top:-100px; left:-120px;
+  animation:blob 15s infinite alternate;
+}
+.features-section::after{
+  background:linear-gradient(135deg,#ffd166,#ff922b);
+  bottom:-120px; right:-100px;
+  animation:blob 12s infinite alternate-reverse;
+}
+
+.features-container{
+  position:relative;
+  z-index:10;
+  max-width:1200px;
+  margin:0 auto;
+  text-align:center;
+}
+
+.features-title{
+  font-size:38px;
+  font-weight:700;
+  color:#3a0ca3;
+  margin-bottom:15px;
+}
+.features-subtitle{
+  font-size:16px;
+  color:#555;
+  max-width:720px;
+  margin:0 auto 50px;
+}
+
+/* GRID - STACKED CARDS */
+.features-grid{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:20px; 
+}
+
+.feature-card{
+  border-radius:22px;
+  padding:30px 25px;
+  width:250px;
+  box-shadow:0 12px 35px rgba(0,0,0,0.08);
+  transition:transform 0.4s, box-shadow 0.4s;
+  position:relative;
+  top:0;
+  color:#fff;
+}
+.feature-card:hover{
+  transform:translateY(-10px) scale(1.03);
+  box-shadow:0 25px 50px rgba(0,0,0,0.15);
+}
+
+.feature-icon{
+  font-size:40px;
+  color:#fff;
+  margin-bottom:15px;
+  animation:pulse 3s infinite;
+}
+.feature-card h4{
+  font-size:18px;
+  font-weight:600;
+  margin-bottom:10px;
+}
+.feature-card p{
+  font-size:14px;
+  line-height:1.5;
+}
+
+/* INDIVIDUAL CARD COLORS */
+.c1{background:linear-gradient(135deg,#ff922b,#ffd43b);}
+.c2{background:linear-gradient(135deg,#4dabf7,#91a7ff);}
+.c3{background:linear-gradient(135deg,#63e6be,#38d9a9);}
+.c4{background:linear-gradient(135deg,#b197fc,#845ef7);}
+.c5{background:linear-gradient(135deg,#ff6b6b,#ffa8a8);}
+.c6{background:linear-gradient(135deg,#20c997,#12b886);}
+.c7{background:linear-gradient(135deg,#ff6f91,#ff9a8b);}
+
+/* Animations */
+@keyframes pulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.08);}
+}
+@keyframes blob{
+  from{transform:translate(0,0);}
+  to{transform:translate(40px,-40px);}
+}
+
+@media(max-width:900px){
+  nav{padding:20px 30px;}
+  .features-section{padding:120px 3% 60px 3%;}
+  .feature-card{padding:25px 20px;width:90%;}
+  .feature-card h4{font-size:16px;}
+  .feature-card p{font-size:13px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo-area">
+    <img src="login img/logo.png" alt="EduFemi Logo">
+    <div class="logo-name">EduFemi</div>
+  </div>
+  <div class="nav-links">
+    <a href="Home.html">Home</a>
+    <a href="courses.html">Courses</a>
+    <a href="AI chatbot.html">AI ChatBot</a>
+    <a href="About.html">About</a>
+    <a href="Contact.html">Contact</a>
+
+    <div class="menu-container">
+      <div class="menu-icon" onclick="toggleMenu()">
+        <div></div><div></div><div></div>
+      </div>
+      <div class="dropdown-menu" id="dropdownMenu">
+        <a href="Quizzes.html">Quizzes</a>
+        <a href="features.html">Features</a>
+        <a href="edumotiv.html">EduMotiv</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- FEATURES -->
+<section class="features-section">
+  <div class="features-container">
+    <h2 class="features-title">Features of EduFemi</h2>
+    <p class="features-subtitle">
+      Experience the ultimate online learning platform with interactive quizzes, AI assistance, motivation, certificates, and more.
+    </p>
+
+    <div class="features-grid">
+      <div class="feature-card c1">
+        <div class="feature-icon"><i class="fas fa-question-circle"></i></div>
+        <h4>Interactive Quizzes</h4>
+        <p>Test your knowledge and track your progress with engaging quizzes.</p>
+      </div>
+
+      <div class="feature-card c2">
+        <div class="feature-icon"><i class="fas fa-robot"></i></div>
+        <h4>AI Chatbot</h4>
+        <p>Get instant answers to your doubts with our smart AI assistant.</p>
+      </div>
+
+      <div class="feature-card c3">
+        <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+        <h4>Motivation</h4>
+        <p>Daily tips and encouragement to keep your learning journey alive.</p>
+      </div>
+
+      <div class="feature-card c4">
+        <div class="feature-icon"><i class="fas fa-certificate"></i></div>
+        <h4>Certificates</h4>
+        <p>Earn credentials to showcase your achievements to the world.</p>
+      </div>
+
+      <div class="feature-card c5">
+        <div class="feature-icon"><i class="fas fa-book-open"></i></div>
+        <h4>Courses</h4>
+        <p>Learn from expert-designed courses across multiple domains.</p>
+      </div>
+
+      <div class="feature-card c6">
+        <div class="feature-icon"><i class="fas fa-clock"></i></div>
+        <h4>Flexible Learning</h4>
+        <p>Study anytime, anywhere at your own pace.</p>
+      </div>
+
+      <div class="feature-card c7">
+        <div class="feature-icon"><i class="fas fa-stopwatch"></i></div>
+        <h4>Save Time</h4>
+        <p>Efficient learning methods help you maximize your productivity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+function toggleMenu(){
+  const m=document.getElementById("dropdownMenu");
+  m.style.display = m.style.display==="block"?"none":"block";
+}
+</script>
+
+</body>
+</html>

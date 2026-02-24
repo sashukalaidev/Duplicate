@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mongo DB</title>
+  <link rel="stylesheet" href="all.css">
+
+  <!-- jsPDF CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    #video {
+      width: 700px;
+      height: 400px;
+    }
+
+    #downloadBtn {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: not-allowed;
+      background: grey;
+      color: white;
+      transition: 0.4s ease;
+    }
+
+    #downloadBtn.enabled {
+      background: linear-gradient(45deg, #ff4e50, #f9d423);
+      cursor: pointer;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Mongo DB</h1>
+
+<div class="player-container">
+  <!-- Left Arrow மட்டும் இருக்கும் -->
+  <div class="arrow left" onclick="goBack()">&#10094;</div>
+
+  <video id="video" controls>
+    <source src="video/py.mp4" type="video/mp4">
+  </video>
+</div>
+
+<div class="progress-bar">
+  <div id="fill"></div>
+</div>
+
+<p id="text">Progress: 0%</p>
+
+<button id="downloadBtn" disabled>
+  🎓 Download Certificate
+</button>
+
+<canvas id="certificateCanvas" width="1000" height="700" style="display:none;"></canvas>
+
+<script>
+const v = document.getElementById("video");
+const f = document.getElementById("fill");
+const t = document.getElementById("text");
+const btn = document.getElementById("downloadBtn");
+
+/* Restore progress */
+let saved = localStorage.getItem("express_progress");
+if (saved) {
+  f.style.width = saved + "%";
+  t.innerText = "Progress: " + saved + "%";
+  if (saved == 100) enableButton();
+}
+
+/* Video Progress */
+v.addEventListener("timeupdate", () => {
+  let p = Math.floor((v.currentTime / v.duration) * 100);
+  let s = Math.floor(p / 25) * 25;
+
+  f.style.width = s + "%";
+  t.innerText = "Progress: " + s + "%";
+
+  localStorage.setItem("express_progress", s);
+
+  if (s === 100) enableButton();
+});
+
+function enableButton() {
+  btn.disabled = false;
+  btn.classList.add("enabled");
+}
+
+/* Name Validation */
+function validName(name) {
+  const regex = /^[A-Z][a-z]+ [A-Z]$/;
+  return regex.test(name);
+}
+
+/* Button Click */
+btn.addEventListener("click", () => {
+
+  let name = prompt("Enter your name (Example: Kaleeswari V)");
+
+  if (!validName(name)) {
+    alert("Name must be like: Kaleeswari V");
+    return;
+  }
+
+  generateCertificate(name);
+});
+
+/* Certificate Generator */
+function generateCertificate(name) {
+
+  const canvas = document.getElementById("certificateCanvas");
+  const ctx = canvas.getContext("2d");
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.strokeStyle = "#f4b400";
+  ctx.lineWidth = 10;
+  ctx.strokeRect(20, 20, canvas.width-40, canvas.height-40);
+
+  ctx.textAlign = "center";
+
+  ctx.font = "bold 45px Arial";
+  ctx.fillStyle = "#002b5b";
+  ctx.fillText("CERTIFICATE OF COMPLETION", 550, 150);
+
+  ctx.font = "26px Arial";
+  ctx.fillText("Knrjm Memorial Charitable Trust", 500, 190);
+
+  ctx.font = "28px Arial";
+  ctx.fillText("This is to certify that", 500, 260);
+
+  ctx.font = "bold 50px Georgia";
+  ctx.fillStyle = "#000";
+  ctx.fillText(name, 500, 330);
+
+  ctx.font = "26px Arial";
+  ctx.fillText("has successfully completed", 500, 390);
+
+  ctx.font = "bold 35px Arial";
+  ctx.fillStyle = "#e65100";
+  ctx.fillText("Web Development Course", 500, 440);
+
+  const today = new Date().toLocaleDateString();
+  ctx.font = "20px Arial";
+  ctx.fillStyle = "#000";
+  ctx.fillText("Date: " + today, 850, 650);
+
+  const logo = new Image();
+  logo.src = "logo.png";
+  logo.onload = function() {
+    ctx.drawImage(logo, 60, 60, 150, 150);
+  };
+
+  const sign = new Image();
+  sign.src = "signature.png";
+  sign.onload = function() {
+    ctx.drawImage(sign, 700, 540, 200, 80);
+  };
+
+  setTimeout(() => {
+    downloadFiles(canvas);
+  }, 500);
+}
+
+function downloadFiles(canvas) {
+
+  const link = document.createElement("a");
+  link.download = "Certificate.png";
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+
+  const { jsPDF } = window.jspdf;
+
+  const pdf = new jsPDF({
+    orientation: "landscape",
+    unit: "px",
+    format: [1000, 700]
+  });
+
+  pdf.addImage(canvas.toDataURL("image/png"), "PNG", 0, 0, 1000, 700);
+  pdf.save("Certificate.pdf");
+}
+
+/* Back Navigation மட்டும் */
+function goBack() {
+  window.location.href = "html.html";
+}
+</script>
+
+</body>
+</html>

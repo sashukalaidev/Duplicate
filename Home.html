@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduFemi | Online Learning Platform</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  background: linear-gradient(90deg,#5f2eea,#7b61ff);
+  overflow-x:hidden;
+}
+
+/* ================= NAVBAR ================= */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 70px;
+  background: linear-gradient(90deg,#5f2eea,#7b61ff);
+  box-shadow:0 5px 20px rgba(0,0,0,0.15);
+}
+
+.logo-area{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo-area img{width:45px;}
+.logo-name{font-size:22px;font-weight:700;color:#fff;}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:35px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#fff;
+  font-weight:500;
+  position:relative;
+}
+
+.nav-links a::after{
+  content:'';
+  position:absolute;
+  width:0;
+  height:2px;
+  background:#ffd166;
+  left:0;
+  bottom:-5px;
+  transition:.3s;
+}
+
+.nav-links a:hover::after{width:100%;}
+
+/* ===== HAMBURGER ===== */
+.menu-container{position:relative;}
+
+.menu-icon{
+  width:28px;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.menu-icon div{
+  height:3px;
+  background:white;
+  border-radius:2px;
+}
+
+.dropdown-menu{
+  display:none;
+  position:absolute;
+  top:40px;
+  right:0;
+  background:#fff;
+  border-radius:10px;
+  min-width:160px;
+  box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+.dropdown-menu a{
+  display:block;
+  padding:12px 18px;
+  color:#5f2eea;
+  text-decoration:none;
+}
+
+.dropdown-menu a:hover{background:#f3f0ff;}
+
+/* ================= HERO SECTION ================= */
+.hero{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:80px 70px;
+}
+
+.hero-text{
+  max-width:520px;
+  color:#fff;
+  animation:slideLeft 1s ease forwards;
+}
+
+.hero-text h1{
+  font-size:48px;
+  margin-bottom:20px;
+}
+
+.hero-text p{
+  margin-bottom:30px;
+  line-height:1.7;
+  color:#f1f1ff;
+}
+
+.hero-btn{
+  padding:14px 36px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(45deg,#ffd166,#ff9f1c);
+  color:#3a0ca3;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.hero-btn:hover{
+  transform:translateY(-4px) scale(1.03);
+}
+
+.hero-image{
+  animation:slideRight 1s ease forwards;
+}
+
+.hero-image img{
+  width:480px;
+  border-radius:30px;
+  box-shadow:0 20px 40px rgba(0,0,0,.3);
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes slideLeft{
+  from{opacity:0;transform:translateX(-50px);}
+  to{opacity:1;transform:translateX(0);}
+}
+
+@keyframes slideRight{
+  from{opacity:0;transform:translateX(50px);}
+  to{opacity:1;transform:translateX(0);}
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:900px){
+  nav{padding:20px 30px;}
+  .hero{
+    flex-direction:column;
+    text-align:center;
+  }
+  .hero-image img{
+    width:90%;
+    margin-top:40px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav>
+  <div class="logo-area">
+    <img src="login img/logo.png" alt="EduFemi Logo">
+    <div class="logo-name">EduFemi</div>
+  </div>
+
+  <div class="nav-links">
+    <a href="Home.html">Home</a>
+    <a href="courses.html">Courses</a>
+    <a href="AI chatbot.html">AI ChatBot</a>
+    <a href="About.html">About</a>
+    <a href="Contact.html">Contact</a>
+
+    <div class="menu-container">
+      <div class="menu-icon" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+
+      <div class="dropdown-menu" id="dropdownMenu">
+        <a href="Quizzes.html">Quizzes</a>
+        <a href="features.html">Features</a>
+        <a href="edumotiv.html">EduMotiv</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>Online Learning Platform</h1>
+    <p>
+      Upgrade your skills with high-quality online courses designed by experts.
+      Learn anytime, anywhere with EduFemi.
+    </p>
+    <button class="hero-btn" onclick="location.href='courses.html'">
+      Explore Courses
+    </button>
+  </div>
+
+  <div class="hero-image">
+    <img src="land img/landing.png" alt="Online Learning">
+  </div>
+</section>
+
+<script>
+function toggleMenu(){
+  const menu=document.getElementById("dropdownMenu");
+  menu.style.display = menu.style.display==="block" ? "none" : "block";
+}
+
+window.onclick = function(e){
+  if(!e.target.closest('.menu-container')){
+    document.getElementById("dropdownMenu").style.display="none";
+  }
+}
+</script>
+
+</body>
+</html>
